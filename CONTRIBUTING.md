@@ -58,6 +58,8 @@ cargo clippy -p gc-ui --target wasm32-unknown-unknown
 cd crates/gobbleclock && cargo tauri build
 ```
 
+`tauri-plugin-dialog` is built with only its `xdg-portal` feature, so on Linux the save dialog is the desktop's own file picker. Its default `gtk3` feature still pulls in GTK 0.18, which cannot be linked next to the GTK 0.19 that Tauri 2.13 uses.
+
 The package is written to `target/release/bundle/deb/`.
 
 Things that have caused trouble before:

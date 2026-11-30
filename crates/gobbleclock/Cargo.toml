@@ -12,9 +12,9 @@ publish.workspace = true
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2.13", features = [] }
 tauri-plugin-single-instance = "2"
-tauri-plugin-dialog = "2"
+tauri-plugin-dialog = { version = "2", default-features = false, features = ["xdg-portal"] }
 tauri-plugin-notification = "2"
 gc-core = { path = "../gc-core" }
 serde = { version = "1", features = ["derive"] }

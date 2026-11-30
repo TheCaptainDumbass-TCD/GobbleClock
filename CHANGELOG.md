@@ -2,6 +2,13 @@
 
 Gobble Clock follows semantic versioning. Versions below 1.0.0 are pre-release builds.
 
+## 1.1.1
+
+Security fix.
+
+- Tauri is updated to 2.13, which moves the Linux window toolkit to glib 0.22 and fixes GHSA-wrw7-89jp-8q8g
+- On Linux the save dialog is now the desktop's own file picker
+
 ## 1.1.0
 
 - Windows 11 support with a setup program that installs for the current user and an MSI
