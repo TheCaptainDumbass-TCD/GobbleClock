@@ -14,6 +14,6 @@ wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde-wasm-bindgen = "0.6"
-chrono = { version = "0.4", default-features = false, features = ["serde", "std", "clock", "wasmbind"] }
+jiff = { version = "1.1", features = ["serde", "js"] }
 web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlInputElement", "HtmlSelectElement", "HtmlTextAreaElement", "AudioContext", "AudioDestinationNode", "AudioNode", "AudioParam", "OscillatorNode", "OscillatorType", "GainNode", "BaseAudioContext", "AudioScheduledSourceNode", "console"] }
 js-sys = "0.3"

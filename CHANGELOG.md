@@ -2,6 +2,15 @@
 
 Gobble Clock follows semantic versioning. Versions below 1.0.0 are pre-release builds.
 
+## 1.1.2
+
+Security update.
+
+- sha2 is updated to 0.11.3, since 0.11.2 was withdrawn from crates.io
+- The Windows build workflow pins every action to a commit
+- Dates and times now use jiff instead of chrono, which is no longer maintained. Saved settings, history and cooks load as before
+- A cargo-deny policy checks crate sources, licenses and advisories
+
 ## 1.1.1
 
 Security fix.

@@ -1,9 +1,9 @@
-use chrono::{Duration, NaiveDateTime};
+use jiff::{civil::DateTime, SignedDuration};
 
 use crate::{format_day, format_duration, format_time, plan::thermometer_note, plan::trim, Schedule, Settings};
 
-fn ics_time(t: NaiveDateTime) -> String {
-    t.format("%Y%m%dT%H%M%S").to_string()
+fn ics_time(t: DateTime) -> String {
+    t.strftime("%Y%m%dT%H%M%S").to_string()
 }
 
 fn ics_escape(s: &str) -> String {
@@ -12,12 +12,12 @@ fn ics_escape(s: &str) -> String {
 
 /// Calendar file with one event per step and a reminder at the start of each.
 /// Times are floating local times, so they follow the computer's time zone.
-pub fn to_ics(schedule: &Schedule, stamp: NaiveDateTime) -> String {
+pub fn to_ics(schedule: &Schedule, stamp: DateTime) -> String {
     let mut out = String::from(
         "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Dennis Ayotte//Gobble Clock//EN\r\nCALSCALE:GREGORIAN\r\n",
     );
     for (i, step) in schedule.steps.iter().enumerate() {
-        let end = step.at + Duration::minutes(step.minutes.unwrap_or(5).max(5) as i64);
+        let end = step.at + SignedDuration::from_mins(step.minutes.unwrap_or(5).max(5) as i64);
         out.push_str("BEGIN:VEVENT\r\n");
         out.push_str(&format!("UID:gobbleclock-{}-{i}@gobbleclock\r\n", ics_time(schedule.input.carve_at)));
         out.push_str(&format!("DTSTAMP:{}\r\n", ics_time(stamp)));
@@ -70,11 +70,10 @@ pub fn to_text(schedule: &Schedule, settings: &Settings) -> String {
 mod tests {
     use super::*;
     use crate::{build, PlanInput};
-    use chrono::NaiveDate;
 
     #[test]
     fn exports_every_step() {
-        let carve = NaiveDate::from_ymd_opt(2026, 11, 26).unwrap().and_hms_opt(16, 20, 0).unwrap();
+        let carve = jiff::civil::date(2026, 11, 26).at(16, 20, 0, 0);
         let s = build(&PlanInput { weight_lb: 13.0, carve_at: carve, fresh: false, breast: false }, &Settings::default()).unwrap();
         let ics = to_ics(&s, carve);
         assert_eq!(ics.matches("BEGIN:VEVENT").count(), s.steps.len());

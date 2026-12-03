@@ -1,4 +1,4 @@
-use chrono::{NaiveDate, NaiveDateTime};
+use jiff::civil::{Date, DateTime};
 use gc_core::{
     format_day, format_duration, format_time, lb_to_kg, thermometer_note, trim, CoverMode, Level, Schedule, Settings,
     Step, WeightUnit,
@@ -9,11 +9,11 @@ use leptos::task::spawn_local;
 use crate::{api, now, Ctx, Panel};
 
 /// "4:20 PM", with the day in front when it is not the carving day.
-pub fn when(at: NaiveDateTime, carve_day: NaiveDate) -> String {
+pub fn when(at: DateTime, carve_day: Date) -> String {
     if at.date() == carve_day {
         format_time(at)
     } else {
-        format!("{} {}", at.format("%a"), format_time(at))
+        format!("{} {}", at.strftime("%a"), format_time(at))
     }
 }
 
@@ -49,7 +49,7 @@ pub enum RowState {
     Next,
 }
 
-pub fn step_row(step: &Step, carve_day: NaiveDate, settings: &Settings, state: RowState) -> impl IntoView {
+pub fn step_row(step: &Step, carve_day: Date, settings: &Settings, state: RowState) -> impl IntoView {
     let t = settings.temp_unit;
     let class = format!(
         "step tone-{}{}",
@@ -347,7 +347,7 @@ pub fn Planner() -> impl IntoView {
     }
 }
 
-fn milestone(label: &'static str, at: Option<NaiveDateTime>, day: NaiveDate) -> impl IntoView {
+fn milestone(label: &'static str, at: Option<DateTime>, day: Date) -> impl IntoView {
     view! {
         <div class="milestone">
             <span>{label}</span>

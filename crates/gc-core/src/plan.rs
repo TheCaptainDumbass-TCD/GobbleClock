@@ -1,4 +1,5 @@
-use chrono::{Datelike, Duration, NaiveDate, NaiveDateTime};
+use jiff::civil::{Date, DateTime};
+use jiff::{SignedDuration, Span};
 use serde::{Deserialize, Serialize};
 
 use crate::{f_to_c, format_duration, format_time};
@@ -140,7 +141,7 @@ impl Settings {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PlanInput {
     pub weight_lb: f64,
-    pub carve_at: NaiveDateTime,
+    pub carve_at: DateTime,
     #[serde(default)]
     pub fresh: bool,
     /// A turkey breast with no legs or wings: there is no thigh to check.
@@ -189,7 +190,7 @@ impl Tone {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Step {
     pub kind: StepKind,
-    pub at: NaiveDateTime,
+    pub at: DateTime,
     pub title: String,
     pub detail: String,
     pub minutes: Option<u32>,
@@ -201,8 +202,8 @@ pub struct Step {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PoundMark {
     pub pound: u32,
-    pub starts: NaiveDateTime,
-    pub ends: NaiveDateTime,
+    pub starts: DateTime,
+    pub ends: DateTime,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -210,8 +211,8 @@ pub struct ThawPlan {
     pub days_min: u32,
     pub days_max: u32,
     /// Move the turkey to the refrigerator on this day at the latest.
-    pub latest: NaiveDate,
-    pub earliest: NaiveDate,
+    pub latest: Date,
+    pub earliest: Date,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -242,7 +243,7 @@ pub struct Schedule {
 }
 
 impl Schedule {
-    pub fn starts_at(&self) -> NaiveDateTime {
+    pub fn starts_at(&self) -> DateTime {
         self.steps.first().map(|s| s.at).unwrap_or(self.input.carve_at)
     }
 
@@ -251,7 +252,7 @@ impl Schedule {
     }
 
     /// Index of the step running at `now`: the last one whose time has come.
-    pub fn current_index(&self, now: NaiveDateTime) -> Option<usize> {
+    pub fn current_index(&self, now: DateTime) -> Option<usize> {
         self.steps.iter().rposition(|s| s.at <= now)
     }
 }
@@ -302,8 +303,8 @@ pub fn thaw_days(weight_lb: f64) -> (u32, u32) {
     }
 }
 
-fn minutes(m: u32) -> Duration {
-    Duration::minutes(m as i64)
+fn minutes(m: u32) -> SignedDuration {
+    SignedDuration::from_mins(m as i64)
 }
 
 /// Where to check and what it should read. A breast only has the breast to check.
@@ -358,7 +359,7 @@ pub fn build(input: &PlanInput, s: &Settings) -> Result<Schedule, PlanError> {
     if !input.weight_lb.is_finite() || input.weight_lb < 1.0 || input.weight_lb > MAX_WEIGHT_LB {
         return Err(PlanError::Weight);
     }
-    if !(MIN_YEAR..=MAX_YEAR).contains(&input.carve_at.year()) {
+    if !(MIN_YEAR..=MAX_YEAR).contains(&i32::from(input.carve_at.year())) {
         return Err(PlanError::Date);
     }
     check_settings(s)?;
@@ -540,8 +541,8 @@ pub fn build(input: &PlanInput, s: &Settings) -> Result<Schedule, PlanError> {
         ThawPlan {
             days_min,
             days_max,
-            latest: day - Duration::days(days_max as i64),
-            earliest: day - Duration::days(days_max as i64 + 1),
+            latest: day - Span::new().days(days_max as i64),
+            earliest: day - Span::new().days(days_max as i64 + 1),
         }
     });
 
@@ -575,7 +576,7 @@ pub fn build(input: &PlanInput, s: &Settings) -> Result<Schedule, PlanError> {
             text: format!("Wiggle room is on: the turkey is planned to be ready {} before you carve.", format_duration(buffer as i64)),
         });
     }
-    let early = warmup_start.time() < chrono::NaiveTime::from_hms_opt(6, 0, 0).unwrap();
+    let early = warmup_start.time() < jiff::civil::time(6, 0, 0, 0);
     if early {
         notices.push(Notice {
             level: Level::Caution,
@@ -587,7 +588,7 @@ pub fn build(input: &PlanInput, s: &Settings) -> Result<Schedule, PlanError> {
         input: input.clone(),
         cook_pounds: pounds,
         low_minutes,
-        total_minutes: (carve - warmup_start).num_minutes() as u32,
+        total_minutes: carve.duration_since(warmup_start).as_mins() as u32,
         steps,
         pounds: pound_marks,
         thaw,
@@ -604,10 +605,9 @@ pub fn trim(n: f64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::NaiveDate;
 
-    fn at(y: i32, mo: u32, d: u32, h: u32, mi: u32) -> NaiveDateTime {
-        NaiveDate::from_ymd_opt(y, mo, d).unwrap().and_hms_opt(h, mi, 0).unwrap()
+    fn at(y: i16, mo: i8, d: i8, h: i8, mi: i8) -> DateTime {
+        jiff::civil::date(y, mo, d).at(h, mi, 0, 0)
     }
 
     fn plan(weight: f64) -> Schedule {
@@ -615,7 +615,7 @@ mod tests {
         build(&input, &Settings::default()).unwrap()
     }
 
-    fn time_of(s: &Schedule, kind: StepKind) -> NaiveDateTime {
+    fn time_of(s: &Schedule, kind: StepKind) -> DateTime {
         s.step(kind).unwrap().at
     }
 
@@ -735,7 +735,7 @@ mod tests {
         assert_eq!(thaw_days(28.0), (6, 7));
         let s = plan(13.23);
         let thaw = s.thaw.unwrap();
-        assert_eq!(thaw.latest, NaiveDate::from_ymd_opt(2025, 11, 23).unwrap());
+        assert_eq!(thaw.latest, jiff::civil::date(2025, 11, 23));
     }
 
     #[test]

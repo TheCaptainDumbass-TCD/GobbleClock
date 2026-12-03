@@ -1,7 +1,6 @@
 use std::path::PathBuf;
 use std::sync::Mutex;
 
-use chrono::Local;
 use gc_core::{build, to_ics, to_text, HistoryEntry, PlanInput, Settings};
 use serde::Serialize;
 use tauri::{AppHandle, Manager, State};
@@ -95,9 +94,9 @@ pub async fn export_schedule(
 ) -> Result<Option<String>, String> {
     let settings = state.data.lock().map_err(|e| e.to_string())?.settings.clone();
     let schedule = build(&input, &settings).map_err(|e| e.to_string())?;
-    let year = input.carve_at.format("%Y");
+    let year = input.carve_at.strftime("%Y");
     let (contents, name, filter, ext) = match kind.as_str() {
-        "ics" => (to_ics(&schedule, Local::now().naive_local()), format!("turkey-{year}.ics"), "Calendar", "ics"),
+        "ics" => (to_ics(&schedule, jiff::ZonedDateTime::now().datetime()), format!("turkey-{year}.ics"), "Calendar", "ics"),
         _ => (to_text(&schedule, &settings), format!("turkey-{year}.txt"), "Text", "txt"),
     };
     let picked = app

@@ -37,11 +37,11 @@ pub fn format_duration(minutes: i64) -> String {
 }
 
 /// "4:20 PM".
-pub fn format_time(t: chrono::NaiveDateTime) -> String {
-    t.format("%-I:%M %p").to_string()
+pub fn format_time(t: jiff::civil::DateTime) -> String {
+    t.strftime("%-I:%M %p").to_string()
 }
 
 /// "Thursday, November 26".
-pub fn format_day(d: chrono::NaiveDate) -> String {
-    d.format("%A, %B %-d").to_string()
+pub fn format_day(d: jiff::civil::Date) -> String {
+    d.strftime("%A, %B %-d").to_string()
 }

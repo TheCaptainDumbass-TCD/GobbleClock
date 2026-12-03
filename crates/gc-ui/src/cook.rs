@@ -1,4 +1,4 @@
-use chrono::NaiveDateTime;
+use jiff::civil::DateTime;
 use gc_core::{format_time, HistoryEntry, StepKind};
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -6,8 +6,8 @@ use leptos::task::spawn_local;
 use crate::planner::{step_row, weight_text, when, RowState};
 use crate::{api, Ctx, Panel};
 
-fn countdown(from: NaiveDateTime, to: NaiveDateTime) -> String {
-    let secs = (to - from).num_seconds().max(0);
+fn countdown(from: DateTime, to: DateTime) -> String {
+    let secs = to.duration_since(from).as_secs().max(0);
     let (h, m, s) = (secs / 3600, secs / 60 % 60, secs % 60);
     if h > 0 {
         format!("{h}:{m:02}:{s:02}")
@@ -88,7 +88,7 @@ pub fn CookPanel() -> impl IntoView {
         let progress = if now <= start {
             0.0
         } else {
-            ((now - start).num_seconds() as f64 / (carve - start).num_seconds().max(1) as f64).min(1.0) * 100.0
+            (now.duration_since(start).as_secs() as f64 / carve.duration_since(start).as_secs().max(1) as f64).min(1.0) * 100.0
         };
         let finished = now >= carve;
 
@@ -120,7 +120,7 @@ pub fn CookPanel() -> impl IntoView {
         let pound = match (low, remove) {
             (Some(l), Some(r)) if now >= l && now < r => {
                 let mpp = settings.minutes_per_pound.max(1) as i64;
-                let p = (now - l).num_minutes() / mpp + 1;
+                let p = now.duration_since(l).as_mins() / mpp + 1;
                 Some(format!("Pound {p} of {}", s.cook_pounds))
             }
             _ => None,

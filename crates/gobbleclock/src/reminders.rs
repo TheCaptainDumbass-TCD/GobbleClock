@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use chrono::{Local, NaiveDateTime};
+use jiff::civil::DateTime;
 use gc_core::{build, format_time, Step};
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_notification::NotificationExt;
@@ -34,10 +34,10 @@ pub fn notify(app: &AppHandle, title: &str, body: &str, sound: bool) {
     let _ = app.emit("step-due", StepDue { title: title.into(), body: body.into() });
 }
 
-fn group_due(steps: &[Step], after: NaiveDateTime, now: NaiveDateTime) -> Vec<Vec<&Step>> {
+fn group_due(steps: &[Step], after: DateTime, now: DateTime) -> Vec<Vec<&Step>> {
     let mut groups: Vec<Vec<&Step>> = Vec::new();
     for step in steps.iter().filter(|s| s.at > after && s.at <= now) {
-        if (now - step.at).num_minutes() >= STALE_MINUTES {
+        if now.duration_since(step.at).as_mins() >= STALE_MINUTES {
             continue;
         }
         match groups.last_mut() {
@@ -51,10 +51,10 @@ fn group_due(steps: &[Step], after: NaiveDateTime, now: NaiveDateTime) -> Vec<Ve
 /// Checks every few seconds which steps came due and sends one notification per time slot.
 pub fn start(app: AppHandle) {
     tauri::async_runtime::spawn(async move {
-        let mut last = Local::now().naive_local();
+        let mut last = jiff::ZonedDateTime::now().datetime();
         loop {
             tokio::time::sleep(Duration::from_secs(5)).await;
-            let now = Local::now().naive_local();
+            let now = jiff::ZonedDateTime::now().datetime();
             let active = {
                 let state = app.state::<AppState>();
                 let data = state.data.lock();

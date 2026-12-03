@@ -1,4 +1,3 @@
-use chrono::Datelike;
 use gc_core::{cook_pounds, format_day, HistoryEntry};
 use leptos::prelude::*;
 
@@ -22,7 +21,7 @@ pub fn HistoryPanel() -> impl IntoView {
         let id = e.id;
         let unit = ctx.settings.with(|s| s.weight_unit);
         let entry = e.clone();
-        let carve = e.date.and_time(e.carve_time);
+        let carve = e.date.to_datetime(e.carve_time);
         let rating = e.rating;
         let stars = (1..=5u8)
             .map(|n| {

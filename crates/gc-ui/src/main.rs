@@ -11,7 +11,7 @@ mod thaw;
 
 use std::time::Duration;
 
-use chrono::{Local, NaiveDate, NaiveDateTime, NaiveTime};
+use jiff::civil::{Date, DateTime, Time};
 use gc_core::{build, kg_to_lb, next_thanksgiving, HistoryEntry, PlanInput, Schedule, Settings, WeightUnit};
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -55,7 +55,7 @@ pub struct Ctx {
     pub history: RwSignal<Vec<HistoryEntry>>,
     pub active: RwSignal<Option<ActiveCook>>,
     pub loaded: RwSignal<bool>,
-    pub now: RwSignal<NaiveDateTime>,
+    pub now: RwSignal<DateTime>,
     pub weight: RwSignal<String>,
     pub date: RwSignal<String>,
     pub time: RwSignal<String>,
@@ -69,8 +69,8 @@ pub struct Ctx {
     pub active_schedule: Memo<Option<Schedule>>,
 }
 
-pub fn now() -> NaiveDateTime {
-    Local::now().naive_local()
+pub fn now() -> DateTime {
+    jiff::ZonedDateTime::now().datetime()
 }
 
 impl Ctx {
@@ -112,7 +112,7 @@ impl Ctx {
     }
 
     fn default_date() -> String {
-        next_thanksgiving(now().date()).format("%Y-%m-%d").to_string()
+        next_thanksgiving(now().date()).strftime("%Y-%m-%d").to_string()
     }
 
     /// True when the planner holds anything other than the defaults.
@@ -181,10 +181,10 @@ impl Ctx {
             WeightUnit::Kg => gc_core::lb_to_kg(e.weight_lb),
         };
         self.weight.set(gc_core::trim(w));
-        self.time.set(e.carve_time.format("%H:%M").to_string());
+        self.time.set(e.carve_time.strftime("%H:%M").to_string());
         self.fresh.set(e.fresh);
         self.breast.set(e.breast);
-        self.date.set(next_thanksgiving(now().date()).format("%Y-%m-%d").to_string());
+        self.date.set(next_thanksgiving(now().date()).strftime("%Y-%m-%d").to_string());
         self.panel.set(Panel::Plan);
     }
 
@@ -210,11 +210,11 @@ pub fn parse_input(weight: &str, date: &str, time: &str, fresh: bool, breast: bo
         WeightUnit::Lb => w,
         WeightUnit::Kg => kg_to_lb(w),
     };
-    let day = NaiveDate::parse_from_str(date, "%Y-%m-%d").map_err(|_| "Pick the day you are eating.".to_string())?;
-    let t = NaiveTime::parse_from_str(time, "%H:%M")
-        .or_else(|_| NaiveTime::parse_from_str(time, "%H:%M:%S"))
+    let day = Date::strptime("%Y-%m-%d", date).map_err(|_| "Pick the day you are eating.".to_string())?;
+    let t = Time::strptime("%H:%M", time)
+        .or_else(|_| Time::strptime("%H:%M:%S", time))
         .map_err(|_| "Pick the time you want to carve.".to_string())?;
-    Ok(PlanInput { weight_lb, carve_at: day.and_time(t), fresh, breast })
+    Ok(PlanInput { weight_lb, carve_at: day.to_datetime(t), fresh, breast })
 }
 
 #[component]
