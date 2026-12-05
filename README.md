@@ -106,6 +106,10 @@ The slow cook method comes from [How to Cook a Thanksgiving Turkey](https://howt
 
 Gobble Clock times the steps, but ovens and turkeys vary. Always check the turkey with a meat thermometer before serving. The app comes with no warranty, as stated in the license.
 
+## How this project is made
+
+Gobble Clock is designed and maintained by Dennis Ayotte. He decides what it does and how it works, tests every build on his own homelab and approves every change before it is published. Devin, an AI software engineer from Cognition, assists with development, testing, screenshots and opening requests.
+
 ## License
 
 Copyright (C) 2026 Dennis Ayotte. GPL-3.0-or-later. See `LICENSE`.
