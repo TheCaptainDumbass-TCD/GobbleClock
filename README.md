@@ -134,7 +134,7 @@ Sources: [USDA, Turkey Basics: Stuffing](https://www.fsis.usda.gov/food-safety/s
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
-Signing starts with the first Windows release after SignPath Foundation approves Gobble Clock. Releases up to 1.1.2 are not signed. Only the Windows app and its installers are signed, and only when GitHub Actions builds them from this repository. Dennis approves every signing request by hand.
+Signing starts with the first Windows release after SignPath Foundation approves Gobble Clock. Releases up to 1.2.0 are not signed. Only the Windows app and its installers are signed, and only when GitHub Actions builds them from this repository. Dennis approves every signing request by hand.
 
 - Committers and reviewers: [Dennis Ayotte](https://github.com/TheCaptainDumbass-TCD)
 - Approvers: [Dennis Ayotte](https://github.com/TheCaptainDumbass-TCD)
