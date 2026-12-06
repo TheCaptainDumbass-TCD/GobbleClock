@@ -138,16 +138,13 @@ There is a food safety reason too. The center of the stuffing has to reach 165°
 
 Sources: [USDA, Turkey Basics: Stuffing](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/turkey-basics-stuffing) for the stuffing rules and [USDA, Let's Talk Turkey Roasting](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/lets-talk-turkey-roasting) for the stuffed turkey times.
 
-## Code signing policy
+## Code signing
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+The Windows installers are not code signed, so Windows may show "Windows protected your PC". Before you run one, check it against `SHA256SUMS` from the same release to make sure it is the file that was published.
 
-Signing starts with the first Windows release after SignPath Foundation approves Gobble Clock. Releases up to 1.2.0 are not signed. Only the Windows app and its installers are signed, and only when GitHub Actions builds them from this repository. Dennis approves every signing request by hand.
+## Privacy
 
-- Committers and reviewers: [Dennis Ayotte](https://github.com/TheCaptainDumbass-TCD)
-- Approvers: [Dennis Ayotte](https://github.com/TheCaptainDumbass-TCD)
-
-Privacy policy: Gobble Clock will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. If the PC does not already have Microsoft's WebView2 runtime, the Windows installer downloads it from Microsoft.
+Gobble Clock does not send any information to other computers unless you ask it to. If the PC does not already have Microsoft's WebView2 runtime, the Windows installer downloads it from Microsoft.
 
 ## How this project is made
 
