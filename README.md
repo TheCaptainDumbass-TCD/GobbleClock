@@ -55,6 +55,14 @@ Always check the turkey with a meat thermometer. Timing is a guide. The thermome
 
 ![Printed checklist](docs/screenshots/08-print.png)
 
+**Stuffing in a separate dish:** The stuffing bakes at 350°F after the turkey comes out, and the turkey rests while it bakes.
+
+![Stuffing in a separate dish](docs/screenshots/09-stuffing-dish.png)
+
+**Stuffed turkey:** USDA's stuffed turkey method at 325°F, with a warning that USDA does not recommend it.
+
+![Stuffed turkey](docs/screenshots/10-stuffed-turkey.png)
+
 **Thawing:** Refrigerator thaw times and the day to move your turkey to the refrigerator.
 
 ![Thawing](docs/screenshots/02-thawing.png)
@@ -66,6 +74,10 @@ Always check the turkey with a meat thermometer. Timing is a guide. The thermome
 **Recipe:** Credit and links to the recipe website, with tips for the day.
 
 ![Recipe](docs/screenshots/05-recipe.png)
+
+**Stuffing FAQ:** Why Gobble Clock doesn't stuff the turkey, with links to USDA and the stuffing recipe.
+
+![Stuffing FAQ](docs/screenshots/11-stuffing-faq.png)
 
 **Settings:** Units, theme, sound, the app version and a link to this GitHub page. The recipe times are under Advanced.
 
