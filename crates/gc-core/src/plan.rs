@@ -118,8 +118,8 @@ impl Stuffing {
     pub fn label(self) -> &'static str {
         match self {
             Stuffing::None => "No stuffing",
-            Stuffing::Dish => "In a separate dish (recommended)",
-            Stuffing::Inside => "Inside the turkey (USDA method, not recommended)",
+            Stuffing::Dish => "In a separate dish",
+            Stuffing::Inside => "Inside the turkey (USDA)",
         }
     }
 }

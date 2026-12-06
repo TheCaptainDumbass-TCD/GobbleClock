@@ -111,11 +111,11 @@ pub fn RecipePanel() -> impl IntoView {
                         )
                     }}
                 </p>
-                <p>"Want stuffing? Choose In a separate dish on the Plan tab. Gobble Clock bakes it after the turkey comes out, while the turkey rests, and reminds you to check the center. Making a boxed stovetop mix instead? Choose No stuffing and follow the box."</p>
+                <p>"Want stuffing? Choose \"In a separate dish\" on the Plan tab. Gobble Clock bakes it after the turkey comes out, while the turkey rests, and reminds you to check the center. Making a boxed stovetop mix instead? Choose \"No stuffing\" and follow the box."</p>
                 <p>
                     {move || {
                         format!(
-                            "Still want to stuff the turkey? Choose Inside the turkey. Gobble Clock then uses USDA's stuffed turkey times at {} for the whole cook instead of the recipe. USDA only lists times for whole turkeys of 8 to 24 pounds and turkey breasts of 6 to 8 pounds, so other sizes cannot be planned stuffed.",
+                            "Still want to stuff the turkey? Choose \"Inside the turkey (USDA)\". Gobble Clock then uses USDA's stuffed turkey times at {} for the whole cook instead of the recipe. USDA only lists times for whole turkeys of 8 to 24 pounds and turkey breasts of 6 to 8 pounds, so other sizes cannot be planned stuffed.",
                             temp(325),
                         )
                     }}
