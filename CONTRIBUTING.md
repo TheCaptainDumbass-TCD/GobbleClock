@@ -8,7 +8,7 @@ Gobble Clock is a standalone desktop app for Debian 13 and Ubuntu that plans a s
 
 - Author and maintainer: Dennis Ayotte <dennis@thecaptaindumbass.com>
 - License: GPL-3.0-or-later
-- Package name: `gobbleclock`, app ID `dev.quietwire.gobbleclock`
+- Package name: `gobbleclock`, app ID `com.thecaptaindumbass.gobbleclock`
 - Stack: Tauri 2 desktop shell, Leptos (Rust/WebAssembly) UI, JSON files for storage
 - Public repository: https://github.com/TheCaptainDumbass-TCD/GobbleClock
 
@@ -72,7 +72,7 @@ Things that have caused trouble before:
 
 ## Storage
 
-`settings.json`, `history.json` and `active.json` in the app data directory. Settings and history use `#[serde(default)]` so older files keep loading. Writes go through a temporary file and a rename.
+`settings.json`, `history.json` and `active.json` in the app data directory. Up to 1.1.2 the app ID was `dev.quietwire.gobbleclock`. On first start the app copies these files from the old folder once, in `store::copy_old_data`, and leaves the old folder in place. Settings and history use `#[serde(default)]` so older files keep loading. Writes go through a temporary file and a rename.
 
 ## Releases
 
@@ -80,7 +80,7 @@ Semantic versioning, 0.x until the first public release, which will be 1.0.0.
 
 1. Bump `version` in the root `Cargo.toml`.
 2. Add a section to `CHANGELOG.md`.
-3. Add a `<release>` entry to `crates/gobbleclock/dev.quietwire.gobbleclock.metainfo.xml`.
+3. Add a `<release>` entry to `crates/gobbleclock/com.thecaptaindumbass.gobbleclock.metainfo.xml`.
 4. Run the tests, clippy and the WebAssembly check.
 5. Commit, create an annotated tag `vX.Y.Z` and build the `.deb`.
 6. Push `main` and the tag. The tag starts the Windows build on GitHub Actions.

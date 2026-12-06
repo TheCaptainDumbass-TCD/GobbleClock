@@ -84,7 +84,7 @@ Download the files from the [latest release](https://github.com/TheCaptainDumbas
 sudo apt install ./gobbleclock_1.1.1_amd64.deb
 ```
 
-Your data lives in `~/.local/share/dev.quietwire.gobbleclock`. Removing the package leaves it in place.
+Your data lives in `~/.local/share/com.thecaptaindumbass.gobbleclock`. Removing the package leaves it in place. Version 1.1.2 and earlier kept it in `~/.local/share/dev.quietwire.gobbleclock`. Version 1.2.0 copies your settings, history and any cook in progress from there on first start and leaves the old folder as a backup. Once your history looks right, you can delete the old folder.
 
 ### Windows 11
 
@@ -92,7 +92,7 @@ Run `gobbleclock_1.1.1_x64-setup.exe`. It installs for your user only and does n
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
-Your data lives in `%APPDATA%\dev.quietwire.gobbleclock`. Uninstalling leaves it in place.
+Your data lives in `%APPDATA%\com.thecaptaindumbass.gobbleclock`. Uninstalling leaves it in place. Version 1.1.2 and earlier kept it in `%APPDATA%\dev.quietwire.gobbleclock`. Version 1.2.0 copies your settings, history and any cook in progress from there on first start and leaves the old folder as a backup. Once your history looks right, you can delete it, along with `%LOCALAPPDATA%\dev.quietwire.gobbleclock`, which only holds the window cache.
 
 ## Build
 

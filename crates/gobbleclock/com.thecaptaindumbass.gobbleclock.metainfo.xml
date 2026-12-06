@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>dev.quietwire.gobbleclock</id>
+  <id>com.thecaptaindumbass.gobbleclock</id>
   <name>Gobble Clock</name>
   <summary>Thanksgiving turkey cooking scheduler</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <developer id="dev.quietwire">
+  <developer id="com.thecaptaindumbass">
     <name>Dennis Ayotte</name>
   </developer>
   <developer_name>Dennis Ayotte</developer_name>
@@ -21,6 +21,9 @@
     </ul>
   </description>
   <launchable type="desktop-id">gobbleclock.desktop</launchable>
+  <replaces>
+    <id>dev.quietwire.gobbleclock</id>
+  </replaces>
   <url type="homepage">https://thecaptaindumbass.com/gobbleclock/</url>
   <url type="vcs-browser">https://github.com/TheCaptainDumbass-TCD/GobbleClock</url>
   <categories>

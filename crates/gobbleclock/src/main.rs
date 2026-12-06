@@ -9,6 +9,8 @@ use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager, WindowEvent};
 
 pub const MAIN_WINDOW: &str = "main";
+/// The app ID up to 1.1.2. Its data is copied to the new folder on first start.
+const OLD_ID: &str = "dev.quietwire.gobbleclock";
 
 fn show_main_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window(MAIN_WINDOW) {
@@ -27,7 +29,16 @@ fn main() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
-            let dir = app.path().app_data_dir()?;
+            let new_dir = app.path().app_data_dir()?;
+            let old_dir = app.path().data_dir()?.join(OLD_ID);
+            // If the copy fails, keep using the old folder so no data goes missing.
+            let dir = match store::copy_old_data(&old_dir, &new_dir) {
+                Ok(_) => new_dir,
+                Err(e) => {
+                    eprintln!("gobbleclock: {e}");
+                    old_dir
+                }
+            };
             std::fs::create_dir_all(&dir)?;
             let data = store::Data::load(&dir);
             app.manage(commands::AppState { dir, data: Mutex::new(data) });
