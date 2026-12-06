@@ -106,6 +106,17 @@ The slow cook method comes from [How to Cook a Thanksgiving Turkey](https://howt
 
 Gobble Clock times the steps, but ovens and turkeys vary. Always check the turkey with a meat thermometer before serving. The app comes with no warranty, as stated in the license.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+Signing starts with the first Windows release after SignPath Foundation approves Gobble Clock. Releases up to 1.1.2 are not signed. Only the Windows app and its installers are signed, and only when GitHub Actions builds them from this repository. Dennis approves every signing request by hand.
+
+- Committers and reviewers: [Dennis Ayotte](https://github.com/TheCaptainDumbass-TCD)
+- Approvers: [Dennis Ayotte](https://github.com/TheCaptainDumbass-TCD)
+
+Privacy policy: Gobble Clock will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. If the PC does not already have Microsoft's WebView2 runtime, the Windows installer downloads it from Microsoft.
+
 ## How this project is made
 
 Gobble Clock is designed and maintained by Dennis Ayotte. He decides what it does and how it works, tests every build on his own homelab and approves every change before it is published. Devin, an AI software engineer from Cognition, assists with development, testing, screenshots and opening requests.
