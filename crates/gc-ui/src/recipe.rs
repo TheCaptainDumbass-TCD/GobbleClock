@@ -8,6 +8,7 @@ pub const SITE: &str = "https://howtocookathanksgivingturkey.com/";
 const CHART: &str = "https://howtocookathanksgivingturkey.com/pages/turkey-cooking-time.html";
 const CONVECTION: &str = "https://howtocookathanksgivingturkey.com/pages/convection-ovens.html";
 const USDA_STUFFING: &str = "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/turkey-basics-stuffing";
+const USDA_ROASTING: &str = "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/lets-talk-turkey-roasting";
 const STUFFING_RECIPE: &str = "https://www.spendwithpennies.com/easy-stuffing-recipe/";
 
 fn link(ctx: Ctx, label: &'static str, url: &'static str) -> impl IntoView {
@@ -103,7 +104,7 @@ pub fn RecipePanel() -> impl IntoView {
                 <p>
                     {move || {
                         format!(
-                            "There is a food safety reason too. The center of the stuffing has to reach {} to be safe. USDA says to cook stuffing in an oven set no lower than {}, and the recipe slow cooks at {}. USDA also says: \"For optimum safety, stuffing a turkey is not recommended.\"",
+                            "There is a food safety reason too. The center of the stuffing has to reach {} to be safe. USDA says to cook stuffing in an oven set no lower than {}, and the recipe slow cooks at {}. USDA says: \"For optimal safety and uniform doneness, cook stuffing separately.\" Its roasting guide adds: \"For optimum safety, stuffing a turkey is not recommended.\"",
                             temp(165),
                             temp(325),
                             temp(250),
@@ -122,6 +123,7 @@ pub fn RecipePanel() -> impl IntoView {
                 <p class="muted">"The default bake time for stuffing in a dish, 45 minutes at 350°F, comes from the Spend With Pennies easy stuffing recipe: 35 minutes covered, then 10 uncovered. Change it in Settings to match your own recipe."</p>
                 <div class="row">
                     {link(ctx, "USDA: Turkey basics, stuffing", USDA_STUFFING)}
+                    {link(ctx, "USDA: Turkey roasting times", USDA_ROASTING)}
                     {link(ctx, "Stuffing recipe", STUFFING_RECIPE)}
                 </div>
             </section>

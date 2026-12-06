@@ -118,13 +118,14 @@ pub fn print_page(app: AppHandle) -> Result<(), String> {
 }
 
 /// The only pages the app will open in the browser.
-const ALLOWED_LINKS: [&str; 7] = [
+const ALLOWED_LINKS: [&str; 8] = [
     "https://howtocookathanksgivingturkey.com/",
     "https://howtocookathanksgivingturkey.com/pages/turkey-cooking-time.html",
     "https://howtocookathanksgivingturkey.com/pages/convection-ovens.html",
     "https://github.com/TheCaptainDumbass-TCD/GobbleClock",
     "https://thecaptaindumbass.com/gobbleclock/",
     "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/turkey-basics-stuffing",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/lets-talk-turkey-roasting",
     "https://www.spendwithpennies.com/easy-stuffing-recipe/",
 ];
 
