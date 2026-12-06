@@ -107,6 +107,14 @@ The installer is not code signed yet, so Windows may show "Windows protected you
 
 Your data lives in `%APPDATA%\com.thecaptaindumbass.gobbleclock`. Uninstalling leaves it in place. Version 1.1.2 and earlier kept it in `%APPDATA%\dev.quietwire.gobbleclock`. Version 1.2.0 copies your settings, history and any cook in progress from there on first start and leaves the old folder as a backup. Once your history looks right, you can delete it, along with `%LOCALAPPDATA%\dev.quietwire.gobbleclock`, which only holds the window cache.
 
+## Get new releases
+
+To hear when a new version comes out, click **Watch** at the top of the [GitHub page](https://github.com/TheCaptainDumbass-TCD/GobbleClock), choose **Custom**, check **Releases** and click **Apply**. You need a free GitHub account. Without one, add the [releases feed](https://github.com/TheCaptainDumbass-TCD/GobbleClock/releases.atom) to any feed reader.
+
+If you find Gobble Clock useful, you're welcome to star it on GitHub. Stars help other people find it. Questions, problems and ideas are welcome in [issues](https://github.com/TheCaptainDumbass-TCD/GobbleClock/issues).
+
+Gobble Clock never asks for your email. GitHub sends these notifications under its own privacy policy.
+
 ## Build
 
 See `CONTRIBUTING.md`.
