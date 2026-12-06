@@ -1,7 +1,7 @@
 use jiff::civil::{Date, DateTime};
 use gc_core::{
     format_day, format_duration, format_time, lb_to_kg, thermometer_note, trim, CoverMode, Level, Schedule, Settings,
-    Step, WeightUnit,
+    Step, Stuffing, WeightUnit,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -160,6 +160,7 @@ pub fn Planner() -> impl IntoView {
             fresh: input.fresh,
             breast: input.breast,
             cover_mode,
+            stuffing: input.stuffing,
             rating: 0,
             notes: String::new(),
         });
@@ -230,6 +231,21 @@ pub fn Planner() -> impl IntoView {
                     />
                     "Turkey breast only, no legs or wings"
                 </label>
+                <label>
+                    "Stuffing"
+                    <select on:change=move |ev| ctx.stuffing.set(Stuffing::from_key(&event_target_value(&ev)))>
+                        {Stuffing::ALL
+                            .into_iter()
+                            .map(|m| {
+                                view! {
+                                    <option value=m.key() selected=move || ctx.stuffing.get() == m>
+                                        {m.label()}
+                                    </option>
+                                }
+                            })
+                            .collect_view()}
+                    </select>
+                </label>
                 <label class="toggle">
                     <input
                         type="checkbox"
@@ -245,7 +261,13 @@ pub fn Planner() -> impl IntoView {
                 </label>
                 <label>
                     "Lid"
-                    <select on:change=move |ev| set_cover(event_target_value(&ev))>
+                    <select
+                        disabled=move || ctx.stuffing.get() == Stuffing::Inside
+                        title=move || {
+                            if ctx.stuffing.get() == Stuffing::Inside { "The USDA stuffed turkey method has no lid steps" } else { "Whether to cover the turkey while it slow cooks" }
+                        }
+                        on:change=move |ev| set_cover(event_target_value(&ev))
+                    >
                         {CoverMode::ALL
                             .into_iter()
                             .map(|m| {
@@ -379,11 +401,12 @@ fn schedule_view(s: Schedule, settings: Settings) -> impl IntoView {
             </div>
         }
     });
+    let usda = s.input.stuffing == Stuffing::Inside;
+    let timed = if usda { "timed with USDA's stuffed turkey table".to_string() } else { format!("timed as {} lb", s.cook_pounds) };
     let header = format!(
-        "{} for {}, timed as {} lb. {} from refrigerator to carving.",
+        "{} for {}, {timed}. {} from refrigerator to carving.",
         format_day(day),
         weight_text(s.input.weight_lb, settings.weight_unit),
-        s.cook_pounds,
         format_duration(s.total_minutes as i64)
     );
     let pounds = s.pounds.clone();
@@ -391,9 +414,9 @@ fn schedule_view(s: Schedule, settings: Settings) -> impl IntoView {
         <div class="card summary">
             <p class="muted">{header}</p>
             <div class="milestones">
-                {milestone("Out of the fridge", at(Warmup), day)}
-                {milestone("In the oven", at(Sear), day)}
-                {milestone("Oven down", at(ReduceHeat), day)}
+                {milestone("Out of the fridge", at(Warmup).or(at(Prep)), day)}
+                {milestone("In the oven", at(Sear).or(at(Roast)), day)}
+                {(!usda).then(|| milestone("Oven down", at(ReduceHeat), day))}
                 {milestone("Out of the oven", at(Remove), day)}
                 {milestone("Carve", at(Carve), day)}
             </div>
@@ -401,7 +424,7 @@ fn schedule_view(s: Schedule, settings: Settings) -> impl IntoView {
         {s.notices.iter().map(|n| notice_view(n.level, n.text.clone())).collect_view()}
         <div class="notice thermo">
             <strong>"Check the temperature. "</strong>
-            {thermometer_note(t, s.input.breast)}
+            {thermometer_note(t, s.input.breast, s.input.stuffing)}
         </div>
         <div class="card">
             <h3>"Checklist"</h3>
@@ -409,13 +432,15 @@ fn schedule_view(s: Schedule, settings: Settings) -> impl IntoView {
                 {s.steps.iter().map(|st| step_row(st, day, &settings, RowState::Plain)).collect_view()}
             </ul>
             <p class="muted small">
-                {format!(
-                    "Keep the oven door closed while it slow cooks at {}. Every peek lets the heat out.",
-                    t.show(settings.low_temp_f),
-                )}
+                {if usda {
+                    format!("Keep the oven at {} the whole time. Open the door only for the checks.", t.show(gc_core::USDA_MIN_OVEN_F))
+                } else {
+                    format!("Keep the oven door closed while it slow cooks at {}. Every peek lets the heat out.", t.show(settings.low_temp_f))
+                }}
             </p>
         </div>
         {thaw}
+        {(!pounds.is_empty()).then(|| view! {
         <details class="card pounds">
             <summary>{format!("Pound by pound at {} ({} pounds)", t.show(settings.low_temp_f), s.cook_pounds)}</summary>
             <ol>
@@ -432,5 +457,6 @@ fn schedule_view(s: Schedule, settings: Settings) -> impl IntoView {
                     .collect_view()}
             </ol>
         </details>
+        })}
     }
 }

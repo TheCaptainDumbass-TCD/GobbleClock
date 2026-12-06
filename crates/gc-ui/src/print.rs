@@ -21,6 +21,7 @@ pub fn PrintSheet() -> impl IntoView {
                     th.days_max
                 )
             });
+            let usda = s.input.stuffing == gc_core::Stuffing::Inside;
             view! {
                 <div class="print-sheet">
                     <header>
@@ -29,10 +30,10 @@ pub fn PrintSheet() -> impl IntoView {
                             <h1>{format!("Turkey Checklist: {}", format_day(day))}</h1>
                             <p>
                                 {format!(
-                                    "{} {}, timed as {} lb. Carve at {}. {} from refrigerator to table.",
+                                    "{} {}, {}. Carve at {}. {} from refrigerator to table.",
                                     weight_text(s.input.weight_lb, settings.weight_unit),
                                     if s.input.breast { "turkey breast" } else { "turkey" },
-                                    s.cook_pounds,
+                                    if usda { "USDA stuffed turkey method".to_string() } else { format!("timed as {} lb", s.cook_pounds) },
                                     gc_core::format_time(s.input.carve_at),
                                     format_duration(s.total_minutes as i64),
                                 )}
@@ -41,7 +42,7 @@ pub fn PrintSheet() -> impl IntoView {
                     </header>
                     <div class="print-thermo">
                         <strong>"CHECK THE TEMPERATURE"</strong>
-                        <span>{gc_core::thermometer_note(t, s.input.breast)}</span>
+                        <span>{gc_core::thermometer_note(t, s.input.breast, s.input.stuffing)}</span>
                     </div>
                     <table>
                         <thead>
@@ -73,13 +74,21 @@ pub fn PrintSheet() -> impl IntoView {
                     </table>
                     <ul class="print-notes">
                         <li>
-                            {format!(
-                                "Keep the oven door closed while it slow cooks at {}. The {} timer starts the moment you turn the oven down.",
-                                t.show(settings.low_temp_f),
-                                format_duration(s.low_minutes as i64),
-                            )}
+                            {if usda {
+                                format!(
+                                    "USDA stuffed turkey method: {} the whole time. The stuffing must reach {} in the center. USDA does not recommend stuffing a turkey.",
+                                    t.show(gc_core::USDA_MIN_OVEN_F),
+                                    t.show(gc_core::STUFFING_DONE_F),
+                                )
+                            } else {
+                                format!(
+                                    "Keep the oven door closed while it slow cooks at {}. The {} timer starts the moment you turn the oven down.",
+                                    t.show(settings.low_temp_f),
+                                    format_duration(s.low_minutes as i64),
+                                )
+                            }}
                         </li>
-                        <li>"Never stuff this turkey. Cook the stuffing in its own dish."</li>
+                        {(!usda).then(|| view! { <li>"Never stuff this turkey. Bake any stuffing in its own dish."</li> })}
                         {thaw.map(|x| view! { <li>{x}</li> })}
                         <li>{format!("Weight entered: {} lb. Under half a pound rounds down, half a pound or more rounds up.", trim(s.input.weight_lb))}</li>
                     </ul>

@@ -150,6 +150,8 @@ pub fn SettingsPanel() -> impl IntoView {
                 {number_field(ctx, "Put the lid on after turning down", "min", |s| s.cover_after_minutes, |s, n| s.cover_after_minutes = n)}
                 {number_field(ctx, "Uncovered at the end to brown", "min", |s| s.brown_minutes, |s, n| s.brown_minutes = n)}
                 {number_field(ctx, "Rest before carving", "min", |s| s.rest_minutes, |s, n| s.rest_minutes = n)}
+                {number_field(ctx, "Stuffing in a dish: oven temperature, 325°F or higher", "°F", |s| s.stuffing_temp_f, |s, n| s.stuffing_temp_f = n.clamp(325, 450))}
+                {number_field(ctx, "Stuffing in a dish: bake time", "min", |s| s.stuffing_minutes, |s, n| s.stuffing_minutes = n.max(1))}
                 {number_field(ctx, "Wiggle room when turned on", "min", |s| s.buffer_minutes, |s, n| s.buffer_minutes = n)}
                 <div class="actions">
                     <button

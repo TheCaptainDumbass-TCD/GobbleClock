@@ -55,7 +55,13 @@ pub fn HistoryPanel() -> impl IntoView {
                         if e.breast { " Turkey breast only." } else { "" },
                     )}
                 </p>
-                <p class="small muted">{e.cover_mode.label()}</p>
+                <p class="small muted">
+                    {if e.stuffing == gc_core::Stuffing::None {
+                        e.cover_mode.label().to_string()
+                    } else {
+                        format!("{}. Stuffing: {}", e.cover_mode.label(), e.stuffing.label())
+                    }}
+                </p>
                 <textarea
                     placeholder="How did it turn out? Anything to change next year?"
                     prop:value=e.notes.clone()

@@ -7,6 +7,8 @@ use crate::{api, Ctx};
 pub const SITE: &str = "https://howtocookathanksgivingturkey.com/";
 const CHART: &str = "https://howtocookathanksgivingturkey.com/pages/turkey-cooking-time.html";
 const CONVECTION: &str = "https://howtocookathanksgivingturkey.com/pages/convection-ovens.html";
+const USDA_STUFFING: &str = "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/turkey-basics-stuffing";
+const STUFFING_RECIPE: &str = "https://www.spendwithpennies.com/easy-stuffing-recipe/";
 
 fn link(ctx: Ctx, label: &'static str, url: &'static str) -> impl IntoView {
     view! {
@@ -67,7 +69,7 @@ pub fn RecipePanel() -> impl IntoView {
                         <li>"Let it sit out of the refrigerator for about an hour so it is close to room temperature."</li>
                         <li>"Work melted butter under the breast skin, not on top. Fresh rosemary and thyme there add great flavor."</li>
                         <li>"A light sprinkle of salt and pepper on the outside is all it needs."</li>
-                        <li>"Do not stuff it. Stuffing throws off the time and is a safety risk. Bake it in a separate dish."</li>
+                        <li>"Do not stuff it. The recipe's times are only for a turkey with nothing inside. Bake the stuffing in a separate dish."</li>
                         <li>"Breast up makes the thermometer check easier. Some cooks say breast down is juicier. Either way works."</li>
                         <li>"No water in the pan."</li>
                     </ul>
@@ -95,6 +97,34 @@ pub fn RecipePanel() -> impl IntoView {
                     </ul>
                 </section>
             </div>
+            <section class="card faq">
+                <h3>"Why doesn't Gobble Clock stuff the turkey?"</h3>
+                <p>"The recipe says not to put stuffing in the turkey, and its times are only for turkeys you do not stuff. Gobble Clock follows the recipe, so its main plan never stuffs the turkey."</p>
+                <p>
+                    {move || {
+                        format!(
+                            "There is a food safety reason too. The center of the stuffing has to reach {} to be safe. USDA says to cook stuffing in an oven set no lower than {}, and the recipe slow cooks at {}. USDA also says: \"For optimum safety, stuffing a turkey is not recommended.\"",
+                            temp(165),
+                            temp(325),
+                            temp(250),
+                        )
+                    }}
+                </p>
+                <p>"Want stuffing? Choose In a separate dish on the Plan tab. Gobble Clock bakes it after the turkey comes out, while the turkey rests, and reminds you to check the center. Making a boxed stovetop mix instead? Choose No stuffing and follow the box."</p>
+                <p>
+                    {move || {
+                        format!(
+                            "Still want to stuff the turkey? Choose Inside the turkey. Gobble Clock then uses USDA's stuffed turkey times at {} for the whole cook instead of the recipe. USDA only lists times for whole turkeys of 8 to 24 pounds and turkey breasts of 6 to 8 pounds, so other sizes cannot be planned stuffed.",
+                            temp(325),
+                        )
+                    }}
+                </p>
+                <p class="muted">"The default bake time for stuffing in a dish, 45 minutes at 350°F, comes from the Spend With Pennies easy stuffing recipe: 35 minutes covered, then 10 uncovered. Change it in Settings to match your own recipe."</p>
+                <div class="row">
+                    {link(ctx, "USDA: Turkey basics, stuffing", USDA_STUFFING)}
+                    {link(ctx, "Stuffing recipe", STUFFING_RECIPE)}
+                </div>
+            </section>
             <p class="small muted">"These tips are a short summary written for Gobble Clock. The full recipe and the author's own words are on howtocookathanksgivingturkey.com. Gobble Clock is an independent app and is not affiliated with or endorsed by the website or its author."</p>
         </div>
     }

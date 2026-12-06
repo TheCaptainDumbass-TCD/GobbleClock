@@ -33,6 +33,7 @@ Always check the turkey with a meat thermometer. Timing is a guide. The thermome
 - Turkey breast only mode: breast only thermometer check and an early check 30 minutes before it comes out
 - Optional wiggle room so the turkey is ready early
 - Lid options: cover then brown, covered or uncovered
+- Stuffing options: none, baked in a separate dish while the turkey rests, or inside the turkey with USDA's stuffed turkey times
 - History of every year with ratings and notes, starting with 2020, 2021, 2024 and 2025 from the spreadsheet
 - °F or °C and lb or kg
 - Harvest light, fireside dark and system themes
@@ -105,6 +106,17 @@ The slow cook method comes from [How to Cook a Thanksgiving Turkey](https://howt
 ## Food safety
 
 Gobble Clock times the steps, but ovens and turkeys vary. Always check the turkey with a meat thermometer before serving. The app comes with no warranty, as stated in the license.
+
+### Why doesn't Gobble Clock stuff the turkey?
+
+The recipe says not to put stuffing in the turkey, and its times are only for turkeys you do not stuff. Gobble Clock follows the recipe, so its main plan never stuffs the turkey.
+
+There is a food safety reason too. The center of the stuffing has to reach 165°F to be safe. USDA says to cook stuffing in an oven set no lower than 325°F, and the recipe slow cooks at 250°F after a 475°F start. USDA also says: "For optimum safety, stuffing a turkey is not recommended."
+
+- **In a separate dish (recommended):** Gobble Clock bakes the stuffing after the turkey comes out, while the turkey rests, and reminds you to check that the center reads 165°F. The default is 45 minutes at 350°F, from the [Spend With Pennies easy stuffing recipe](https://www.spendwithpennies.com/easy-stuffing-recipe/): 35 minutes covered, then 10 uncovered. Change it in Settings to match your own recipe. A boxed stovetop mix needs no oven, so choose No stuffing and follow the box.
+- **Inside the turkey (not recommended):** Gobble Clock replaces the recipe with USDA's stuffed turkey method. The oven stays at 325°F the whole time, with USDA's stuffed turkey times. It checks the turkey and the stuffing at the shorter time and plans for the longer one, and the turkey stands 20 minutes before the stuffing comes out. USDA only lists times for whole turkeys of 8 to 24 pounds and turkey breasts of 6 to 8 pounds, so other sizes cannot be planned stuffed.
+
+Source: [USDA, Turkey Basics: Stuffing](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/turkey-basics-stuffing).
 
 ## Code signing policy
 

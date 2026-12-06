@@ -61,6 +61,7 @@ pub struct Ctx {
     pub time: RwSignal<String>,
     pub fresh: RwSignal<bool>,
     pub breast: RwSignal<bool>,
+    pub stuffing: RwSignal<gc_core::Stuffing>,
     pub thaw_help: RwSignal<bool>,
     pub toast: RwSignal<Option<Toast>>,
     pub printing: RwSignal<Option<(Schedule, Settings)>>,
@@ -81,9 +82,10 @@ impl Ctx {
         let time = RwSignal::new("16:20".to_string());
         let fresh = RwSignal::new(false);
         let breast = RwSignal::new(false);
+        let stuffing = RwSignal::new(gc_core::Stuffing::None);
         let active = RwSignal::new(None::<ActiveCook>);
         let input = Memo::new(move |_| {
-            parse_input(&weight.get(), &date.get(), &time.get(), fresh.get(), breast.get(), settings.with(|s| s.weight_unit))
+            parse_input(&weight.get(), &date.get(), &time.get(), fresh.get(), breast.get(), stuffing.get(), settings.with(|s| s.weight_unit))
         });
         let schedule = Memo::new(move |_| {
             let input = input.get()?;
@@ -102,6 +104,7 @@ impl Ctx {
             time,
             fresh,
             breast,
+            stuffing,
             thaw_help: RwSignal::new(false),
             toast: RwSignal::new(None),
             printing: RwSignal::new(None),
@@ -123,6 +126,7 @@ impl Ctx {
             || self.time.get() != time
             || self.fresh.get()
             || self.breast.get()
+            || self.stuffing.get() != gc_core::Stuffing::None
     }
 
     /// Clears the weight and puts the day, carving time and checkboxes back to the defaults.
@@ -132,6 +136,7 @@ impl Ctx {
         self.time.set(self.settings.with_untracked(|s| s.default_carve_time.clone()));
         self.fresh.set(false);
         self.breast.set(false);
+        self.stuffing.set(gc_core::Stuffing::None);
     }
 
     pub fn say(self, text: impl Into<String>) {
@@ -184,6 +189,7 @@ impl Ctx {
         self.time.set(e.carve_time.strftime("%H:%M").to_string());
         self.fresh.set(e.fresh);
         self.breast.set(e.breast);
+        self.stuffing.set(e.stuffing);
         self.date.set(next_thanksgiving(now().date()).strftime("%Y-%m-%d").to_string());
         self.panel.set(Panel::Plan);
     }
@@ -204,7 +210,7 @@ impl Ctx {
     }
 }
 
-pub fn parse_input(weight: &str, date: &str, time: &str, fresh: bool, breast: bool, unit: WeightUnit) -> Result<PlanInput, String> {
+pub fn parse_input(weight: &str, date: &str, time: &str, fresh: bool, breast: bool, stuffing: gc_core::Stuffing, unit: WeightUnit) -> Result<PlanInput, String> {
     let w: f64 = weight.trim().parse().map_err(|_| "Enter the turkey weight.".to_string())?;
     let weight_lb = match unit {
         WeightUnit::Lb => w,
@@ -214,7 +220,7 @@ pub fn parse_input(weight: &str, date: &str, time: &str, fresh: bool, breast: bo
     let t = Time::strptime("%H:%M", time)
         .or_else(|_| Time::strptime("%H:%M:%S", time))
         .map_err(|_| "Pick the time you want to carve.".to_string())?;
-    Ok(PlanInput { weight_lb, carve_at: day.to_datetime(t), fresh, breast })
+    Ok(PlanInput { weight_lb, carve_at: day.to_datetime(t), fresh, breast, stuffing })
 }
 
 #[component]

@@ -1,7 +1,7 @@
 use jiff::civil::{Date, Time};
 use serde::{Deserialize, Serialize};
 
-use crate::{thanksgiving, CoverMode};
+use crate::{thanksgiving, CoverMode, Stuffing};
 
 /// One year's turkey, kept so next year starts from what worked.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -16,6 +16,8 @@ pub struct HistoryEntry {
     pub breast: bool,
     #[serde(default)]
     pub cover_mode: CoverMode,
+    #[serde(default)]
+    pub stuffing: Stuffing,
     /// 0 means not rated, otherwise 1 to 5.
     #[serde(default)]
     pub rating: u8,
@@ -37,6 +39,7 @@ pub fn seed_history() -> Vec<HistoryEntry> {
             fresh: false,
             breast: false,
             cover_mode: CoverMode::CoverThenBrown,
+            stuffing: Stuffing::None,
             rating: 5,
             notes: "From the Turkey Schedule spreadsheet. Out of the oven at 4:00 PM and carved at 4:20 PM.".into(),
         })
@@ -61,6 +64,8 @@ mod tests {
         let old = r#"{"weight_lb":13.0,"carve_at":"2026-11-26T16:20:00"}"#;
         let input: PlanInput = serde_json::from_str(old).unwrap();
         assert_eq!(input.carve_at, jiff::civil::date(2026, 11, 26).at(16, 20, 0, 0));
+        assert_eq!(input.stuffing, Stuffing::None);
+        assert_eq!(entry.stuffing, Stuffing::None);
         assert!(serde_json::to_string(&input).unwrap().contains(r#""carve_at":"2026-11-26T16:20:00""#));
     }
 }

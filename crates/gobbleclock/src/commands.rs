@@ -118,15 +118,17 @@ pub fn print_page(app: AppHandle) -> Result<(), String> {
 }
 
 /// The only pages the app will open in the browser.
-const ALLOWED_LINKS: [&str; 5] = [
+const ALLOWED_LINKS: [&str; 7] = [
     "https://howtocookathanksgivingturkey.com/",
     "https://howtocookathanksgivingturkey.com/pages/turkey-cooking-time.html",
     "https://howtocookathanksgivingturkey.com/pages/convection-ovens.html",
     "https://github.com/TheCaptainDumbass-TCD/GobbleClock",
     "https://thecaptaindumbass.com/gobbleclock/",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/turkey-basics-stuffing",
+    "https://www.spendwithpennies.com/easy-stuffing-recipe/",
 ];
 
-/// Opens a recipe page, the GitHub page or the Gobble Clock website in the default browser. Other addresses are refused.
+/// Opens a recipe page, the USDA and recipe stuffing pages, the GitHub page or the Gobble Clock website in the default browser. Other addresses are refused.
 #[tauri::command]
 pub fn open_link(app: AppHandle, url: String) -> Result<(), String> {
     if !ALLOWED_LINKS.contains(&url.as_str()) {

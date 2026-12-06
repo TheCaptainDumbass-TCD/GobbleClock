@@ -2,6 +2,14 @@
 
 Gobble Clock follows semantic versioning. Versions below 1.0.0 are pre-release builds.
 
+## 1.2.0
+
+- Stuffing choice on the Plan tab: no stuffing, in a separate dish or inside the turkey
+- In a separate dish: the stuffing bakes at 350°F for 45 minutes after the turkey comes out, and the rest gets longer to fit. Both are settings, and the oven can't be set below 325°F
+- Inside the turkey: USDA's stuffed turkey method at 325°F with USDA's times for whole turkeys of 8 to 24 pounds and breasts of 6 to 8 pounds, with a check of the turkey and the stuffing
+- A Recipe tab FAQ explains why Gobble Clock doesn't stuff the turkey, with links to USDA and the stuffing recipe
+- The app ID is now com.thecaptaindumbass.gobbleclock. On first start, Gobble Clock copies settings, history and a cook in progress from the old dev.quietwire.gobbleclock folder and leaves the old folder as a backup
+
 ## 1.1.2
 
 Security update.

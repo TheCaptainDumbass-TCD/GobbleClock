@@ -1,6 +1,6 @@
 use jiff::{civil::DateTime, SignedDuration};
 
-use crate::{format_day, format_duration, format_time, plan::thermometer_note, plan::trim, Schedule, Settings};
+use crate::{format_day, format_duration, format_time, plan::thermometer_note, plan::trim, Schedule, Settings, Stuffing};
 
 fn ics_time(t: DateTime) -> String {
     t.strftime("%Y%m%dT%H%M%S").to_string()
@@ -38,14 +38,21 @@ pub fn to_text(schedule: &Schedule, settings: &Settings) -> String {
     let t = settings.temp_unit;
     let carve = schedule.input.carve_at;
     let mut out = format!(
-        "GOBBLE CLOCK: TURKEY SCHEDULE\n{}\n\n{}: {} lb, timed as {} lb\nCarve at: {}\nOven time: {}\n",
+        "GOBBLE CLOCK: TURKEY SCHEDULE\n{}\n\n{}: {} lb, {}\nCarve at: {}\nOven time: {}\n",
         format_day(carve.date()),
         if schedule.input.breast { "Turkey breast" } else { "Turkey" },
         trim(schedule.input.weight_lb),
-        schedule.cook_pounds,
+        if schedule.input.stuffing == Stuffing::Inside {
+            "timed with USDA's stuffed turkey table".to_string()
+        } else {
+            format!("timed as {} lb", schedule.cook_pounds)
+        },
         format_time(carve),
-        format_duration((schedule.low_minutes + settings.sear_minutes) as i64),
+        format_duration(schedule.oven_minutes as i64),
     );
+    if schedule.input.stuffing != Stuffing::None {
+        out.push_str(&format!("Stuffing: {}\n", schedule.input.stuffing.label()));
+    }
     if let Some(thaw) = &schedule.thaw {
         out.push_str(&format!(
             "Thaw: move it to the refrigerator by {} ({} to {} days)\n",
@@ -61,7 +68,7 @@ pub fn to_text(schedule: &Schedule, settings: &Settings) -> String {
     }
     out.push_str(&format!(
         "\n{}\n\nKeep the oven door closed from the moment the turkey goes in until it comes out.\n",
-        thermometer_note(t, schedule.input.breast)
+        thermometer_note(t, schedule.input.breast, schedule.input.stuffing)
     ));
     out
 }
@@ -74,7 +81,7 @@ mod tests {
     #[test]
     fn exports_every_step() {
         let carve = jiff::civil::date(2026, 11, 26).at(16, 20, 0, 0);
-        let s = build(&PlanInput { weight_lb: 13.0, carve_at: carve, fresh: false, breast: false }, &Settings::default()).unwrap();
+        let s = build(&PlanInput { weight_lb: 13.0, carve_at: carve, fresh: false, breast: false, stuffing: crate::Stuffing::None }, &Settings::default()).unwrap();
         let ics = to_ics(&s, carve);
         assert_eq!(ics.matches("BEGIN:VEVENT").count(), s.steps.len());
         assert!(ics.contains("DTSTART:20261126T162000"));

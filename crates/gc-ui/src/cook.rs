@@ -39,6 +39,7 @@ pub fn CookPanel() -> impl IntoView {
                             carve_time: c.input.carve_at.time(),
                             fresh: c.input.fresh,
                             breast: c.input.breast,
+                            stuffing: c.input.stuffing,
                             cover_mode: c.settings.cover_mode,
                             rating: 0,
                             notes: String::new(),
@@ -160,14 +161,22 @@ pub fn CookPanel() -> impl IntoView {
                     </div>
                     <div class="notice thermo">
                         <strong>"Check the temperature. "</strong>
-                        {gc_core::thermometer_note(settings.temp_unit, s.input.breast)}
+                        {gc_core::thermometer_note(settings.temp_unit, s.input.breast, s.input.stuffing)}
                     </div>
                     <p class="muted small">
-                        {format!(
-                            "{} turkey, timed as {} lb. Keep the oven door closed while it slow cooks.",
-                            weight_text(s.input.weight_lb, settings.weight_unit),
-                            s.cook_pounds,
-                        )}
+                        {if s.input.stuffing == gc_core::Stuffing::Inside {
+                            format!(
+                                "{} stuffed turkey, USDA method at {} the whole time.",
+                                weight_text(s.input.weight_lb, settings.weight_unit),
+                                settings.temp_unit.show(gc_core::USDA_MIN_OVEN_F),
+                            )
+                        } else {
+                            format!(
+                                "{} turkey, timed as {} lb. Keep the oven door closed while it slow cooks.",
+                                weight_text(s.input.weight_lb, settings.weight_unit),
+                                s.cook_pounds,
+                            )
+                        }}
                     </p>
                     <div class="actions">
                         <button
